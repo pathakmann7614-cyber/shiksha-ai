@@ -60,6 +60,31 @@ const text = {
     next: 'Next',
     savedEmpty: 'Nothing saved yet. Resources you save will appear here.',
     classroom: 'Google Classroom',
+    tagline: 'A little learning. A big difference.',
+    forEvery: 'FOR EVERY TEACHER',
+    loginHero: 'Great teaching.<br>Now with a little AI.',
+    loginIntro: 'Your first step into AI starts here. Discover simple, practical ways to bring it into your classroom.',
+    s1: 'Learn at your own pace',
+    s1text: 'Short modules that fit your school day.',
+    s2: 'See it in action',
+    s2text: 'Easy-to-follow videos, not technical jargon.',
+    s3: 'Try it in your classroom',
+    s3text: 'Practical tools for everyday teaching.',
+    madeFor: 'Made for teachers. No AI experience needed.',
+    newWay: 'A new way to learn',
+    welcomeTeacher: 'Welcome, teacher.',
+    signinSub: 'Sign in to continue your learning journey.',
+    teacherId: 'Teacher ID',
+    idHint: 'Enter your teacher ID',
+    password: 'Password',
+    pwHint: 'Enter your password',
+    remember: 'Remember me',
+    forgot: 'Forgot password?',
+    signin: 'Sign in',
+    noDetails: 'Don’t have your sign-in details?',
+    coordinator: 'Contact your school coordinator',
+    private: 'A dedicated space for your learning.',
+    demo: 'Demo only: type any ID and password. Do not use a real password.',
     soon: 'This page is coming soon.',
   },
   hi: {
@@ -122,6 +147,31 @@ const text = {
     next: 'आगे',
     savedEmpty: 'अभी कुछ सहेजा नहीं गया। आपकी सहेजी गई सामग्री यहाँ दिखेगी।',
     classroom: 'Google Classroom',
+    tagline: 'थोड़ा सीखें। बड़ा बदलाव लाएँ।',
+    forEvery: 'हर शिक्षक के लिए',
+    loginHero: 'बेहतरीन शिक्षण।<br>अब AI के साथ।',
+    loginIntro: 'AI सीखने की शुरुआत यहीं से करें। इसे अपनी कक्षा में अपनाने के आसान और उपयोगी तरीके जानें।',
+    s1: 'अपनी गति से सीखें',
+    s1text: 'छोटे मॉड्यूल, आपके समय के अनुसार।',
+    s2: 'वीडियो देखकर समझें',
+    s2text: 'सरल भाषा में वीडियो, बिना तकनीकी उलझन के।',
+    s3: 'अपनी कक्षा में आज़माएँ',
+    s3text: 'रोज़ के शिक्षण के लिए उपयोगी टूल।',
+    madeFor: 'शिक्षकों के लिए। AI का अनुभव ज़रूरी नहीं।',
+    newWay: 'सीखने का एक नया तरीका',
+    welcomeTeacher: 'आपका स्वागत है।',
+    signinSub: 'अपनी सीखने की यात्रा जारी रखने के लिए लॉग इन करें।',
+    teacherId: 'शिक्षक आईडी',
+    idHint: 'अपनी शिक्षक आईडी दर्ज करें',
+    password: 'पासवर्ड',
+    pwHint: 'अपना पासवर्ड दर्ज करें',
+    remember: 'मुझे याद रखें',
+    forgot: 'पासवर्ड भूल गए?',
+    signin: 'लॉग इन करें',
+    noDetails: 'लॉग इन की जानकारी नहीं है?',
+    coordinator: 'अपने स्कूल समन्वयक से संपर्क करें',
+    private: 'आपकी सीखने की अपनी जगह।',
+    demo: 'केवल डेमो: कोई भी आईडी और पासवर्ड लिखें। असली पासवर्ड न डालें।',
     soon: 'यह पेज जल्द आ रहा है।',
   }
 };
@@ -137,6 +187,9 @@ function setLanguage(lang) {
   document.documentElement.lang = language;
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     el.innerHTML = text[language][el.dataset.i18n];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    el.placeholder = text[language][el.dataset.i18nPlaceholder];
   });
   searchInput.placeholder = text[language].search;
   searchInput.setAttribute('aria-label', text[language].search);
@@ -246,7 +299,58 @@ document.addEventListener('click', (event) => {
   showToast(text[language].soon);
 });
 
+// Demo sign-in: any ID and password work. Nothing is checked, sent or saved
+// except a "signed in" flag. Real sign-in needs a server.
+const loginForm = document.getElementById('login-form');
+const passwordInput = document.getElementById('password');
+let signedIn = false;
+try {
+  signedIn = Boolean(localStorage.getItem('signedIn') || sessionStorage.getItem('signedIn'));
+} catch (e) {}
+
+function showScreen() {
+  document.getElementById('login').hidden = signedIn;
+  document.querySelector('.app').hidden = !signedIn;
+  window.scrollTo(0, 0);
+}
+
+loginForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  signedIn = true;
+  try {
+    const store = document.getElementById('remember').checked ? localStorage : sessionStorage;
+    store.setItem('signedIn', 'yes');
+  } catch (e) {}
+  loginForm.reset();
+  passwordInput.type = 'password';
+  history.replaceState(null, '', '#home');
+  showScreen();
+  showPage();
+  animatePage();
+});
+
+document.getElementById('show-password').addEventListener('click', (event) => {
+  const show = passwordInput.type === 'password';
+  passwordInput.type = show ? 'text' : 'password';
+  event.currentTarget.setAttribute('aria-pressed', show);
+});
+
+document.querySelectorAll('.signout').forEach((button) => {
+  button.addEventListener('click', () => {
+    signedIn = false;
+    try {
+      localStorage.removeItem('signedIn');
+      sessionStorage.removeItem('signedIn');
+    } catch (e) {}
+    searchInput.value = '';
+    history.replaceState(null, '', location.pathname);
+    showPage();
+    showScreen();
+  });
+});
+
 let savedLanguage = 'en';
 try { savedLanguage = localStorage.getItem('language') || 'en'; } catch (e) {}
 setLanguage(savedLanguage);
+showScreen();
 animatePage();
