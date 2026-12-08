@@ -349,6 +349,24 @@ document.querySelectorAll('.signout').forEach((button) => {
   });
 });
 
+// Phone menu
+const menuButton = document.getElementById('menu-button');
+
+function setMenu(open) {
+  document.body.classList.toggle('menu-open', open);
+  menuButton.setAttribute('aria-expanded', open);
+}
+
+menuButton.addEventListener('click', () => setMenu(true));
+document.getElementById('backdrop').addEventListener('click', () => setMenu(false));
+document.getElementById('sidebar').addEventListener('click', (event) => {
+  if (event.target.closest('a, button')) setMenu(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') setMenu(false);
+});
+window.matchMedia('(min-width: 761px)').addEventListener('change', () => setMenu(false));
+
 let savedLanguage = 'en';
 try { savedLanguage = localStorage.getItem('language') || 'en'; } catch (e) {}
 setLanguage(savedLanguage);

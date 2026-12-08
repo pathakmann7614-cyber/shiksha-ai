@@ -27,6 +27,7 @@
     <symbol id="i-external" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 3.5H16.5V8.5M16.5 3.5L9.5 10.5M15 11.5V16.5H3.5V5H8.5"/></symbol>
     <symbol id="i-eye" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1.67 10C1.67 10 5 4.17 10 4.17C15 4.17 18.33 10 18.33 10C18.33 10 15 15.83 10 15.83C5 15.83 1.67 10 1.67 10Z"/><circle cx="10" cy="10" r="2.5"/></symbol>
     <symbol id="i-lock" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.125" y="6.25" width="8.75" height="6.875" rx="1.25"/><path d="M5 6.25V4.375C5 3 6.1 1.875 7.5 1.875C8.9 1.875 10 3 10 4.375V6.25"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5H17M3 10H17M3 15H17"/></symbol>
     <symbol id="i-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.33 8L6 10.67L12.67 4"/></symbol>
   </svg>
 
@@ -62,7 +63,7 @@
   </div>
 
   <div class="app" hidden>
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
       <div class="brand"><span class="brand-mark"><svg class="icon " width="22" height="22" aria-hidden="true"><use href="#i-book"/></svg></span><span data-i18n="brand">Shiksha AI</span></div>
       <nav class="main-nav">
         <p class="nav-label" data-i18n="space">YOUR LEARNING SPACE</p>
@@ -85,15 +86,18 @@
       </div>
     </aside>
 
+    <div id="backdrop" class="backdrop"></div>
+
     <div class="workspace">
       <header class="topbar">
+        <button type="button" id="menu-button" class="menu-button" aria-label="Menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " width="22" height="22" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <div class="mobile-brand"><span class="brand-mark"><svg class="icon " width="18" height="18" aria-hidden="true"><use href="#i-book"/></svg></span><span data-i18n="brand">Shiksha AI</span></div>
         <p class="topbar-title" data-i18n="myLearning">My learning</p>
         <label class="search"><svg class="icon " width="18" height="18" aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search modules, videos, or tools" aria-label="Search modules, videos, or tools"></label>
         <div class="languages" role="group" aria-label="Language">
           <button type="button" data-lang="en" class="active" aria-pressed="true">English</button>
           <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button>
         </div>
-        <button type="button" class="signout mobile-signout"><span data-i18n="signout">Sign out</span></button>
       </header>
 
       <main>
