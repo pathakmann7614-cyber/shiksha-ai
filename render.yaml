@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: shiksha-ai
+    runtime: static
+    branch: main
+    buildCommand: echo "No build step needed"
+    staticPublishPath: .
